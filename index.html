@@ -1,2203 +1,3820 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Youngseon Jung | HR Portfolio</title>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
-
-    :root {
-      --bg: #f7f7f5;
-      --white: #ffffff;
-      --black: #111111;
-      --gray: #666666;
-      --light-gray: #999999;
-      --line: #deded9;
-      --accent: #2948ff;
-      --accent-light: #eef1ff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--black);
-      font-family: "Inter", "Noto Sans KR", sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-
-    /* =========================
-       NAVIGATION
-    ========================= */
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 72px;
-      padding: 0 6vw;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      background: rgba(247,247,245,.9);
-      backdrop-filter: blur(14px);
-
-      border-bottom: 1px solid rgba(0,0,0,.06);
-
-      z-index: 1000;
-    }
-
-    .logo {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -.05em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .04em;
-    }
-
-    .nav-links a {
-      transition: color .2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-
-    /* =========================
-       HERO
-    ========================= */
-
-    .hero {
-      min-height: 100vh;
-      padding: 160px 6vw 90px;
-
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero-label {
-      margin-bottom: 28px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .13em;
-    }
-
-    .hero h1 {
-      max-width: 1100px;
-      font-size: clamp(55px, 8vw, 120px);
-      line-height: .96;
-      letter-spacing: -.075em;
-      font-weight: 800;
-      margin-bottom: 42px;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      max-width: 680px;
-      color: #555;
-      font-size: 19px;
-      line-height: 1.75;
-      word-break: keep-all;
-    }
-
-    .hero-bottom {
-      margin-top: 90px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-
-    .hero-meta {
-      display: flex;
-      gap: 50px;
-    }
-
-    .meta-item small {
-      display: block;
-      color: #999;
-      font-size: 10px;
-      letter-spacing: .1em;
-      margin-bottom: 5px;
-    }
-
-    .meta-item strong {
-      font-size: 13px;
-    }
-
-    .scroll {
-      color: #888;
-      font-size: 11px;
-      animation: bounce 1.8s infinite;
-    }
-
-    @keyframes bounce {
-      0%,100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(7px);
-      }
-    }
-
-
-    /* =========================
-       COMMON
-    ========================= */
-
-    section {
-      padding: 130px 6vw;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: 25% 75%;
-      border-top: 1px solid var(--black);
-      padding-top: 20px;
-      margin-bottom: 70px;
-    }
-
-    .section-number {
-      color: #888;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .1em;
-    }
-
-    .section-title {
-      font-size: clamp(42px, 5vw, 72px);
-      line-height: .98;
-      letter-spacing: -.06em;
-      font-weight: 800;
-    }
-
-    .section-title em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-
-    /* =========================
-       ABOUT
-    ========================= */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9vw;
-    }
-
-    .about-lead {
-      font-family: "Noto Sans KR", sans-serif;
-      font-size: clamp(28px, 3.3vw, 48px);
-      line-height: 1.35;
-      letter-spacing: -.055em;
-      font-weight: 700;
-      word-break: keep-all;
-    }
-
-    .about-lead span {
-      color: var(--accent);
-    }
-
-    .about-text {
-      color: #555;
-      font-size: 15px;
-      line-height: 1.9;
-      word-break: keep-all;
-    }
-
-    .about-text p + p {
-      margin-top: 20px;
-    }
-
-    .about-text strong {
-      color: var(--black);
-    }
-
-
-    /* =========================
-       PRINCIPLES
-    ========================= */
-
-    .principles {
-      margin-top: 80px;
-
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .principle {
-      padding: 30px 25px 30px 0;
-      border-right: 1px solid var(--line);
-    }
-
-    .principle:not(:first-child) {
-      padding-left: 25px;
-    }
-
-    .principle:last-child {
-      border-right: none;
-    }
-
-    .principle-number {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .principle h3 {
-      font-size: 22px;
-      letter-spacing: -.04em;
-      margin-bottom: 12px;
-    }
-
-    .principle p {
-      color: #777;
-      font-size: 13px;
-      line-height: 1.75;
-      word-break: keep-all;
-    }
-
-
-    /* =========================
-       EXPERIENCE
-    ========================= */
-
-    .experience-list {
-      border-top: 1px solid var(--black);
-    }
-
-    .experience-item {
-      display: grid;
-      grid-template-columns: 15% 27% 1fr;
-      gap: 30px;
-
-      padding: 38px 0;
-      border-bottom: 1px solid var(--line);
-
-      transition:
-        background .25s ease,
-        padding .25s ease;
-    }
-
-    .experience-item:hover {
-      background: white;
-      padding-left: 18px;
-      padding-right: 18px;
-    }
-
-    .experience-date {
-      color: #888;
-      font-size: 12px;
-    }
-
-    .experience-company {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -.04em;
-    }
-
-    .experience-role {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .experience-content h3 {
-      font-size: 17px;
-      letter-spacing: -.03em;
-      margin-bottom: 8px;
-    }
-
-    .experience-content p {
-      color: #666;
-      font-size: 13px;
-      line-height: 1.8;
-      word-break: keep-all;
-    }
-
-    .tag-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 15px;
-    }
-
-    .tag {
-      padding: 5px 10px;
-      border: 1px solid #ddd;
-      border-radius: 100px;
-      background: #fafafa;
-      color: #666;
-      font-size: 10px;
-    }
-
-
-    /* =========================
-       HR EXPERTISE
-    ========================= */
-
-    .expertise-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-    }
-
-    .expertise-card {
-      min-height: 470px;
-      padding: 38px;
-      background: white;
-
-      transition:
-        transform .25s ease,
-        background .25s ease,
-        color .25s ease;
-    }
-
-    .expertise-card:hover {
-      background: var(--accent);
-      color: white;
-      transform: translateY(-5px);
-    }
-
-    .expertise-number {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 55px;
-    }
-
-    .expertise-card:hover .expertise-number {
-      color: rgba(255,255,255,.65);
-    }
-
-    .expertise-card h3 {
-      font-size: 28px;
-      line-height: 1.1;
-      letter-spacing: -.05em;
-      margin-bottom: 10px;
-    }
-
-    .expertise-card .korean-title {
-      color: #777;
-      font-size: 12px;
-      margin-bottom: 25px;
-    }
-
-    .expertise-card:hover .korean-title {
-      color: rgba(255,255,255,.7);
-    }
-
-    .expertise-card > p {
-      color: #666;
-      font-size: 13px;
-      line-height: 1.8;
-      word-break: keep-all;
-    }
-
-    .expertise-card:hover > p {
-      color: rgba(255,255,255,.82);
-    }
-
-    .related {
-      margin-top: 35px;
-      padding-top: 20px;
-      border-top: 1px solid #e5e5e5;
-    }
-
-    .expertise-card:hover .related {
-      border-color: rgba(255,255,255,.25);
-    }
-
-    .related-label {
-      color: #999;
-      font-size: 10px;
-      letter-spacing: .08em;
-      margin-bottom: 9px;
-    }
-
-    .expertise-card:hover .related-label {
-      color: rgba(255,255,255,.6);
-    }
-
-    .related strong {
-      display: block;
-      font-size: 14px;
-      line-height: 1.6;
-      letter-spacing: -.02em;
-    }
-
-    .related-detail {
-      margin-top: 7px;
-      color: #777;
-      font-size: 11px;
-      line-height: 1.6;
-      word-break: keep-all;
-    }
-
-    .expertise-card:hover .related-detail {
-      color: rgba(255,255,255,.72);
-    }
-
-
-    /* =========================
-       SKILLS
-    ========================= */
-
-    .skills-intro {
-      max-width: 760px;
-      color: #666;
-      font-size: 14px;
-      line-height: 1.85;
-      margin-bottom: 55px;
-      word-break: keep-all;
-    }
-
-    .skills-list {
-      border-top: 1px solid var(--black);
-    }
-
-    .skill-row {
-      display: grid;
-      grid-template-columns: 25% 1fr;
-      gap: 35px;
-      padding: 30px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .skill-category {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .skill-category strong {
-      font-size: 18px;
-      letter-spacing: -.04em;
-    }
-
-    .skill-category span {
-      color: #999;
-      font-size: 11px;
-    }
-
-    .skill-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      align-content: start;
-    }
-
-    .skill-item {
-      display: inline-flex;
-      align-items: center;
-      padding: 9px 14px;
-      border: 1px solid #deded9;
-      border-radius: 4px;
-      background: white;
-      color: #444;
-      font-size: 12px;
-      font-weight: 600;
-      transition: all .2s ease;
-    }
-
-    .skill-item:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-
-    /* =========================
-       PERSPECTIVE & VALUES
-    ========================= */
-
-    .values {
-      background: var(--black);
-      color: white;
-    }
-
-    .values .section-header {
-      border-color: #444;
-    }
-
-    .values .section-number {
-      color: #888;
-    }
-
-    /* GLOBAL PERSPECTIVE - PURPLE CARD */
-
-    .global-note {
-      margin-bottom: 1px;
-      padding: 40px 45px;
-      background: var(--accent);
-      color: white;
-    }
-
-    .global-note-label {
-      font-size: 10px;
-      letter-spacing: .1em;
-      opacity: .7;
-      margin-bottom: 18px;
-    }
-
-    .global-note h3 {
-      font-size: 28px;
-      letter-spacing: -.05em;
-      margin-bottom: 12px;
-    }
-
-    .global-note p {
-      max-width: 800px;
-      color: rgba(255,255,255,.8);
-      font-size: 13px;
-      line-height: 1.8;
-      word-break: keep-all;
-    }
-
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 1px;
-      background: #333;
-    }
-
-    .value {
-      min-height: 300px;
-      padding: 45px 35px;
-      background: var(--black);
-    }
-
-    .value-num {
-      color: #777;
-      font-size: 11px;
-      margin-bottom: 80px;
-    }
-
-    .value h3 {
-      font-size: 30px;
-      letter-spacing: -.05em;
-      margin-bottom: 14px;
-    }
-
-    .value h3 span {
-      color: #6577ff;
-    }
-
-    .value p {
-      color: #999;
-      font-size: 13px;
-      line-height: 1.8;
-      word-break: keep-all;
-    }
-
-
-    /* =========================
-       BACKGROUND
-    ========================= */
-
-    .education {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 18px;
-    }
-
-    .edu-card {
-      padding: 35px;
-      background: white;
-      border-top: 3px solid var(--black);
-    }
-
-    .edu-year {
-      color: #888;
-      font-size: 11px;
-      margin-bottom: 25px;
-    }
-
-    .edu-card h3 {
-      font-size: 22px;
-      letter-spacing: -.04em;
-      margin-bottom: 7px;
-    }
-
-    .edu-card p {
-      color: #666;
-      font-size: 12px;
-    }
-
-
-    /* =========================
-       CONTACT
-    ========================= */
-
-    .contact {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: var(--accent);
-      color: white;
-    }
-
-    .contact-label {
-      margin-bottom: 35px;
-      font-size: 11px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      opacity: .7;
-    }
-
-    .contact h2 {
-      max-width: 1000px;
-      font-size: clamp(55px,8vw,120px);
-      line-height: .95;
-      letter-spacing: -.075em;
-      margin-bottom: 55px;
-    }
-
-    .contact h2 em {
-      font-style: normal;
-      color: #dce1ff;
-    }
-
-    .contact-info {
-      display: flex;
-      gap: 50px;
-      font-size: 13px;
-    }
-
-    .contact-link {
-      padding-bottom: 5px;
-      border-bottom: 1px solid rgba(255,255,255,.5);
-      transition: border .2s ease;
-    }
-
-    .contact-link:hover {
-      border-color: white;
-    }
-
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    footer {
-      padding: 30px 6vw 40px;
-      display: flex;
-      justify-content: space-between;
-      background: var(--accent);
-      color: rgba(255,255,255,.6);
-      border-top: 1px solid rgba(255,255,255,.2);
-      font-size: 10px;
-    }
-
-
-    /* =========================
-       ANIMATION
-    ========================= */
-
-    .fade-up {
-      opacity: 0;
-      transform: translateY(25px);
-
-      transition:
-        opacity .8s ease,
-        transform .8s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media(max-width:800px) {
-
-      nav {
-        height: 62px;
-        padding: 0 5vw;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 62px;
-        left: 0;
-        width: 100%;
-        padding: 25px 5vw;
-        flex-direction: column;
-        gap: 18px;
-        background: var(--bg);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .hero {
-        padding: 130px 5vw 70px;
-      }
-
-      .hero h1 {
-        font-size: clamp(48px,15vw,80px);
-      }
-
-      .hero-sub {
-        font-size: 16px;
-      }
-
-      .hero-bottom {
-        margin-top: 60px;
-      }
-
-      .hero-meta {
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-
-      section {
-        padding: 90px 5vw;
-      }
-
-      .section-header {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-bottom: 50px;
-      }
-
-      .section-title {
-        font-size: 48px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
-      }
-
-      .principles {
-        grid-template-columns: 1fr;
-      }
-
-      .principle {
-        padding: 25px 0 !important;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .principle:last-child {
-        border-bottom: none;
-      }
-
-      .experience-item {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .expertise-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .expertise-card {
-        min-height: auto;
-      }
-
-      .skill-row {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .skill-item {
-        font-size: 11px;
-        padding: 8px 11px;
-      }
-
-      .global-note {
-        padding: 30px 25px;
-      }
-
-      .global-note h3 {
-        font-size: 24px;
-      }
-
-      .value-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .value {
-        min-height: 250px;
-      }
-
-      .education {
-        grid-template-columns: 1fr;
-      }
-
-      .contact {
-        min-height: 65vh;
-      }
-
-      .contact h2 {
-        font-size: clamp(50px,15vw,85px);
-      }
-
-      .contact-info {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 10px;
-      }
-    }
-
-  </style>
-  <script data-goatcounter="https://jyshr.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youngseon Jung | HR Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==================================================
+   01. GLOBAL SETTINGS
+================================================== */
+
+:root {
+  --primary: #2864B4;
+  --secondary: #EAF0FC;
+  --primary-dark: #194C91;
+  --text: #292D36;
+  --muted: #858B96;
+  --line: #E2E5EA;
+  --background: #F5F7FA;
+  --white: #FFFFFF;
+  --dark: #171B24;
+
+  --font-en: "Inter", sans-serif;
+  --font-kr: "Noto Sans KR", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-en), var(--font-kr), sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  padding: 120px 5vw;
+}
+
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+
+.section-title span {
+  color: var(--primary);
+}
+
+.kr {
+  font-family: var(--font-kr);
+  word-break: keep-all;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==================================================
+   02. COMPANY BRANDING SETUP
+================================================== */
+
+.setup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #F5F7FA;
+  overflow-y: auto;
+}
+
+.setup-screen.hidden {
+  display: none;
+}
+
+.setup-container {
+  width: 100%;
+  max-width: 760px;
+  padding: 55px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 25px 80px rgba(30,50,80,.07);
+}
+
+.setup-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  margin-bottom: 25px;
+}
+
+.setup-title {
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -.06em;
+  margin-bottom: 16px;
+}
+
+.setup-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.setup-field {
+  margin-bottom: 25px;
+}
+
+.setup-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.setup-field input[type="text"] {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0 15px;
+  font-size: 14px;
+  outline: none;
+  transition: border .2s;
+}
+
+.setup-field input[type="text"]:focus {
+  border-color: var(--primary);
+}
+
+.color-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.color-input-row input[type="color"] {
+  width: 55px;
+  height: 48px;
+  padding: 3px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.color-input-row input[type="text"] {
+  flex: 1;
+  text-transform: uppercase;
+}
+
+.color-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.preview-box {
+  min-height: 110px;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.preview-box strong {
+  font-size: 14px;
+}
+
+.preview-box span {
+  font-size: 11px;
+  opacity: .75;
+}
+
+.setup-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primary-button {
+  border: none;
+  border-radius: 7px;
+  padding: 15px 25px;
+  background: var(--primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.primary-button:hover {
+  filter: brightness(.92);
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 15px 20px;
+  background: white;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.setup-note {
+  color: #999;
+  font-size: 11px;
+  margin-top: 22px;
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   03. NAVIGATION
+================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 76px;
+  padding: 0 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0,0,0,.05);
+}
+
+.nav-logo {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -.06em;
+}
+
+.nav-logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: #666;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-company {
+  display: none;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  margin-left: 15px;
+}
+
+.menu-button {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+}
+
+
+/* ==================================================
+   04. HERO
+================================================== */
+
+.hero {
+  min-height: 100vh;
+  padding: 145px 5vw 75px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 50px;
+  background: #FBFCFE;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-label {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  margin-bottom: 50px;
+}
+
+.hero-title {
+  font-size: clamp(65px, 8vw, 120px);
+  line-height: .98;
+  letter-spacing: -.08em;
+  font-weight: 900;
+  margin-bottom: 45px;
+}
+
+.hero-title .blue {
+  color: var(--primary);
+}
+
+.hero-description {
+  color: #858B96;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 45px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 20px 27px;
+  border-radius: 7px;
+  background: var(--primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(40,100,180,.2);
+}
+
+.hero-about {
+  font-size: 13px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 7px;
+}
+
+.hero-graphic {
+  position: relative;
+  width: min(100%, 620px);
+  aspect-ratio: 1;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-circle {
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  border: 1px dashed rgba(40,100,180,.3);
+  border-radius: 50%;
+}
+
+.hero-circle::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px solid rgba(40,100,180,.3);
+  border-radius: 50%;
+}
+
+.hero-center {
+  width: 53%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(40,100,180,.18);
+  z-index: 2;
+}
+
+.hero-center small {
+  font-size: 12px;
+  letter-spacing: .3em;
+  font-weight: 800;
+}
+
+.hero-center strong {
+  font-size: clamp(65px, 8vw, 115px);
+  line-height: 1.1;
+  letter-spacing: -.08em;
+}
+
+.hero-center span {
+  font-size: 12px;
+  letter-spacing: .3em;
+  font-weight: 800;
+}
+
+.orbit-label {
+  position: absolute;
+  z-index: 3;
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(30,50,80,.05);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.orbit-label b {
+  color: var(--primary);
+  margin-right: 8px;
+}
+
+.orbit-1 {
+  top: 14%;
+  left: 0;
+}
+
+.orbit-2 {
+  top: 27%;
+  right: -1%;
+}
+
+.orbit-3 {
+  bottom: 28%;
+  left: -4%;
+}
+
+.orbit-4 {
+  bottom: 15%;
+  right: 4%;
+}
+
+
+/* ==================================================
+   05. ABOUT ME
+================================================== */
+
+.about-section {
+  background: white;
+}
+
+.about-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 65px;
+}
+
+.about-intro {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-lead {
+  font-family: var(--font-kr);
+  font-size: clamp(27px, 3.2vw, 43px);
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: -.06em;
+  margin-bottom: 45px;
+}
+
+.about-lead span {
+  color: var(--primary);
+}
+
+.education-list {
+  border-top: 1px solid var(--line);
+}
+
+.education-item {
+  display: grid;
+  grid-template-columns: 15% 35% 1fr;
+  gap: 25px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.education-number {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.education-school {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.education-school small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.education-detail {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.education-gpa {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+
+/* ==================================================
+   06. EXPERIENCE
+================================================== */
+
+.experience-section {
+  background: var(--background);
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 65px;
+}
+
+.section-description {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.experience-list {
+  border-top: 1px solid var(--text);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 15% 28% 1fr;
+  gap: 30px;
+  padding: 35px 20px;
+  border-bottom: 1px solid var(--line);
+  transition: background .25s, padding .25s;
+}
+
+.experience-item:hover {
+  background: white;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.experience-date {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.experience-organization {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.035em;
+}
+
+.experience-role {
+  color: #888;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.experience-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -.04em;
+}
+
+.experience-info p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.experience-tags span {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: #777;
+  font-size: 10px;
+}
+
+
+/* ==================================================
+   07. CORE COMPETENCIES
+================================================== */
+
+.competencies-section {
+  background: #F4F6FA;
+}
+
+.competencies-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 75px;
+}
+
+.competencies-description {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  word-break: keep-all;
+  margin-bottom: 5px;
+}
+
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 50px;
+}
+
+.competency-card {
+  min-height: 180px;
+  padding: 28px 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.competency-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 30px rgba(30,60,110,.06);
+}
+
+.competency-number {
+  color: var(--primary);
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.competency-card h3 {
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.competency-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+
+/* PROJECT FILTER */
+
+.project-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.filter-btn {
+  padding: 14px 21px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: transparent;
+  color: #858B96;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+
+/* PROJECT CARDS */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.project-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(30,60,110,.08);
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.project-visual {
+  height: 245px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--secondary);
+}
+
+.project-index {
+  position: absolute;
+  top: 23px;
+  left: 25px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.project-icon {
+  width: 125px;
+  height: 125px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(40,100,180,.3);
+  border-radius: 50%;
+  color: var(--primary);
+  font-size: 45px;
+}
+
+.project-tag {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: white;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.project-content {
+  padding: 30px 30px 25px;
+}
+
+.project-organization {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.project-content h3 {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1.4;
+  margin-bottom: 15px;
+  word-break: keep-all;
+}
+
+.project-summary {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 50px;
+  word-break: keep-all;
+}
+
+.project-result {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 25px 0 30px;
+}
+
+.project-footer {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.project-footer span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.project-open {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 30px;
+  transition: transform .2s;
+}
+
+.project-open:hover {
+  transform: translate(4px,-4px);
+}
+
+
+/* PROJECT MODAL */
+
+.project-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.project-modal.open {
+  display: block;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15,20,30,.65);
+  backdrop-filter: blur(5px);
+}
+
+.modal-container {
+  position: relative;
+  width: min(850px, 90%);
+  max-height: 88vh;
+  overflow-y: auto;
+  margin: 6vh auto;
+  padding: 55px;
+  background: white;
+  border-radius: 18px;
+  z-index: 2;
+  animation: modalIn .25s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  border: none;
+  background: none;
+  font-size: 32px;
+  color: #777;
+}
+
+.modal-label {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin-bottom: 15px;
+}
+
+.modal-title {
+  font-size: 34px;
+  line-height: 1.3;
+  letter-spacing: -.05em;
+  margin-bottom: 12px;
+}
+
+.modal-organization {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 40px;
+}
+
+.star-block {
+  margin-bottom: 28px;
+}
+
+.star-block h4 {
+  color: var(--primary);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.star-block p {
+  color: #626875;
+  font-size: 14px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.modal-tools {
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.modal-tools h4 {
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.modal-tools-list span {
+  padding: 8px 13px;
+  background: var(--secondary);
+  color: var(--primary);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   08. TOOLS I USE
+================================================== */
+
+.tools-section {
+  background: white;
+}
+
+.tools-header {
+  margin-bottom: 55px;
+}
+
+.tools-description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+.tool-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.tool-filter {
+  padding: 9px 17px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: white;
+  color: #777;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tool-filter.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.tools-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+
+.tools-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tools-table th {
+  padding: 18px 15px;
+  color: #888;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+
+.tools-table td {
+  padding: 17px 15px;
+  font-size: 13px;
+  border-bottom: 1px solid #ECEEF1;
+}
+
+.tools-table tr {
+  transition: background .2s;
+}
+
+.tools-table tbody tr:hover {
+  background: #F8FAFD;
+}
+
+.tools-table tbody tr.hidden {
+  display: none;
+}
+
+.tool-category {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cat-oa {
+  background: #E1ECE5;
+  color: #355C48;
+}
+
+.cat-language {
+  background: #F7EBCB;
+  color: #7C6129;
+}
+
+.cat-design {
+  background: #EDE1F4;
+  color: #6D4A83;
+}
+
+.cat-other {
+  background: #DFEBF8;
+  color: #315C89;
+}
+
+
+/* ==================================================
+   09. MY PERSPECTIVE
+================================================== */
+
+.perspective-section {
+  background: var(--dark);
+  color: white;
+}
+
+.perspective-section .section-eyebrow {
+  color: #91B6F2;
+}
+
+.perspective-section .section-title span {
+  color: #91B6F2;
+}
+
+.perspective-intro {
+  max-width: 850px;
+  margin-top: 35px;
+  color: #B4BAC6;
+  font-family: var(--font-kr);
+  font-size: 17px;
+  line-height: 2;
+  word-break: keep-all;
+}
+
+.perspective-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 70px;
+  background: #343A47;
+  border: 1px solid #343A47;
+}
+
+.perspective-card {
+  min-height: 280px;
+  padding: 38px;
+  background: var(--dark);
+  transition: background .25s;
+}
+
+.perspective-card:hover {
+  background: #202735;
+}
+
+.perspective-number {
+  color: #91B6F2;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 55px;
+}
+
+.perspective-card h3 {
+  font-size: 25px;
+  letter-spacing: -.05em;
+  margin-bottom: 15px;
+}
+
+.perspective-card p {
+  color: #A9B0BD;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+
+/* ==================================================
+   10. CONTACT
+================================================== */
+
+.contact-section {
+  padding: 120px 5vw 70px;
+  background: var(--primary);
+  color: white;
+}
+
+.contact-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  opacity: .75;
+  margin-bottom: 35px;
+}
+
+.contact-title {
+  font-size: clamp(55px, 8vw, 110px);
+  line-height: .98;
+  letter-spacing: -.08em;
+  font-weight: 900;
+  margin-bottom: 60px;
+}
+
+.contact-title span {
+  color: rgba(255,255,255,.65);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+.contact-link {
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,.5);
+  font-size: 13px;
+  font-weight: 700;
+  transition: border .2s;
+}
+
+.contact-link:hover {
+  border-color: white;
+}
+
+.contact-footer {
+  margin-top: 100px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.65);
+  font-size: 10px;
+}
+
+
+/* ==================================================
+   11. RESPONSIVE
+================================================== */
+
+@media(max-width: 1050px) {
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-title {
+    font-size: 75px;
+  }
+
+  .competency-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media(max-width: 800px) {
+
+  section {
+    padding: 90px 5vw;
+  }
+
+  .navbar {
+    height: 65px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 25px 5vw;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 140px;
+  }
+
+  .hero-title {
+    font-size: clamp(60px, 13vw, 90px);
+  }
+
+  .hero-graphic {
+    max-width: 500px;
+    margin-top: 30px;
+  }
+
+  .about-header,
+  .section-heading-row,
+  .competencies-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .education-item {
+    grid-template-columns: 12% 1fr;
+    gap: 15px;
+  }
+
+  .education-detail {
+    grid-column: 2;
+  }
+
+  .experience-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perspective-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+}
+
+@media(max-width: 550px) {
+
+  .setup-container {
+    padding: 30px 22px;
+  }
+
+  .setup-actions {
+    flex-direction: column;
+  }
+
+  .color-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 58px;
+  }
+
+  .hero-label {
+    margin-bottom: 35px;
+  }
+
+  .hero-graphic {
+    width: 100%;
+  }
+
+  .orbit-label {
+    font-size: 8px;
+    padding: 9px 11px;
+  }
+
+  .hero-center strong {
+    font-size: 65px;
+  }
+
+  .competency-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-filter {
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 10px 13px;
+    font-size: 9px;
+  }
+
+  .project-visual {
+    height: 200px;
+  }
+
+  .project-content {
+    padding: 25px 22px;
+  }
+
+  .modal-container {
+    width: 94%;
+    padding: 40px 23px;
+    margin: 4vh auto;
+  }
+
+  .modal-title {
+    font-size: 26px;
+  }
+
+  .perspective-card {
+    padding: 30px 25px;
+  }
+
+  .contact-title {
+    font-size: 58px;
+  }
+
+}
+
+
+/* PRINT */
+
+@media print {
+
+  .navbar,
+  .setup-screen,
+  .project-filter,
+  .project-open {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+
+}
+
+</style>
 </head>
 
 
 <body>
 
 
-  <!-- =========================
-       NAVIGATION
-  ========================= -->
+<!-- ==================================================
+     01. COMPANY BRANDING SETUP
+================================================== -->
 
-  <nav>
+<div class="setup-screen" id="setupScreen">
 
-    <a href="#top" class="logo">
-      YOUNGSEON JUNG.
-    </a>
+  <div class="setup-container">
 
-    <div class="nav-links">
+    <div class="setup-eyebrow">
+      PORTFOLIO CUSTOMIZATION
+    </div>
 
-      <a href="#about">ABOUT</a>
+    <h1 class="setup-title">
+      Make it yours<span style="color:var(--primary)">.</span>
+    </h1>
 
-      <a href="#experience">
-        EXPERIENCE
+    <p class="setup-description kr">
+      지원하는 기업의 브랜드 컬러를 설정하고
+      나만의 HR 포트폴리오를 확인해 보세요.
+    </p>
+
+
+    <div class="setup-field">
+
+      <label for="companyName">
+        COMPANY NAME
+      </label>
+
+      <input
+        type="text"
+        id="companyName"
+        placeholder="지원 기업명을 입력하세요."
+      >
+
+    </div>
+
+
+    <div class="setup-field">
+
+      <label for="primaryHex">
+        PRIMARY COLOR
+      </label>
+
+      <div class="color-input-row">
+
+        <input
+          type="color"
+          id="primaryPicker"
+          value="#2864B4"
+        >
+
+        <input
+          type="text"
+          id="primaryHex"
+          value="#2864B4"
+          maxlength="7"
+          placeholder="#2864B4"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div class="setup-field">
+
+      <label for="secondaryHex">
+        SECONDARY COLOR
+      </label>
+
+      <div class="color-input-row">
+
+        <input
+          type="color"
+          id="secondaryPicker"
+          value="#EAF0FC"
+        >
+
+        <input
+          type="text"
+          id="secondaryHex"
+          value="#EAF0FC"
+          maxlength="7"
+          placeholder="#EAF0FC"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div class="color-preview">
+
+      <div class="preview-box" id="primaryPreview">
+        <strong>PRIMARY COLOR</strong>
+        <span id="primaryPreviewText">#2864B4</span>
+      </div>
+
+      <div class="preview-box" id="secondaryPreview">
+        <strong style="color:#292D36">SECONDARY COLOR</strong>
+        <span id="secondaryPreviewText" style="color:#292D36">#EAF0FC</span>
+      </div>
+
+    </div>
+
+
+    <div class="setup-actions">
+
+      <button class="primary-button" id="enterPortfolio">
+        Enter Portfolio →
+      </button>
+
+      <button class="secondary-button" id="resetColors">
+        Reset Colors
+      </button>
+
+    </div>
+
+
+    <p class="setup-note kr">
+      * 설정한 기업명과 컬러는 현재 브라우저에 저장됩니다.
+      다음 방문 시에도 설정을 유지할 수 있습니다.
+    </p>
+
+  </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     02. NAVIGATION
+================================================== -->
+
+<nav class="navbar">
+
+  <a href="#home" class="nav-logo">
+    YOUNGSEON JUNG<span>.</span>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+
+    <a href="#about">ABOUT ME</a>
+
+    <a href="#experience">EXPERIENCE</a>
+
+    <a href="#competencies">CORE COMPETENCIES</a>
+
+    <a href="#tools">TOOLS I USE</a>
+
+    <a href="#perspective">MY PERSPECTIVE</a>
+
+    <a href="#contact">CONTACT</a>
+
+  </div>
+
+  <button class="menu-button" id="menuButton">
+    ☰
+  </button>
+
+</nav>
+
+
+
+<!-- ==================================================
+     03. HERO
+================================================== -->
+
+<main id="home">
+
+<section class="hero">
+
+  <div class="hero-content fade-up">
+
+    <div class="hero-label">
+      TALENT ACQUISITION · PEOPLE & ORGANIZATION
+    </div>
+
+    <h1 class="hero-title">
+      People First,<br>
+      <span class="blue">Process</span><br>
+      <span class="blue">Excellence.</span>
+    </h1>
+
+    <p class="hero-description kr">
+      사람을 중심에 두고, 업무의 모든 과정을 세심하게 설계합니다.<br>
+      채용 운영부터 구성원 경험, 조직의 성장까지.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="#competencies" class="hero-cta">
+        Explore My Competencies ↓
       </a>
 
-      <a href="#expertise">
-        HR EXPERTISE
-      </a>
-
-      <a href="#skills">
-        SKILLS
-      </a>
-
-      <a href="#perspective">
-        PERSPECTIVE & VALUES
-      </a>
-
-      <a href="#background">
-        BACKGROUND
-      </a>
-
-      <a href="#contact">
-        CONTACT
+      <a href="#about" class="hero-about">
+        About Me ↗
       </a>
 
     </div>
 
-    <button class="menu-btn">
-      ☰
-    </button>
-
-  </nav>
+  </div>
 
 
+  <div class="hero-graphic fade-up">
 
-  <!-- =========================
-       HERO
-  ========================= -->
+    <div class="hero-circle"></div>
 
-  <main id="top">
+    <div class="hero-center">
 
-    <section class="hero">
+      <small>TALENT</small>
 
-      <div class="hero-label fade-up">
-        HR / PEOPLE / ORGANIZATION
+      <strong>HR</strong>
+
+      <span>MANAGEMENT</span>
+
+    </div>
+
+    <div class="orbit-label orbit-1">
+      <b>01</b> METICULOUSNESS
+    </div>
+
+    <div class="orbit-label orbit-2">
+      <b>02</b> EXECUTION
+    </div>
+
+    <div class="orbit-label orbit-3">
+      <b>03</b> COMMUNICATION
+    </div>
+
+    <div class="orbit-label orbit-4">
+      <b>04</b> BRANDING
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     04. ABOUT ME
+================================================== -->
+
+<section class="about-section" id="about">
+
+  <div class="container">
+
+    <div class="about-header">
+
+      <div>
+        <div class="section-eyebrow">
+          01 / INTRODUCTION
+        </div>
+
+        <h2 class="section-title">
+          About Me<span>.</span>
+        </h2>
       </div>
 
-      <h1 class="fade-up">
-        People make<br>
-        <span>organizations.</span>
-      </h1>
-
-      <p class="hero-sub fade-up">
-        사람을 이해하고, 조직을 관찰하며,<br>
-        더 나은 구성원 경험을 만들어가는 HR 인재 정영선입니다.
+      <p class="about-intro kr">
+        사람과 조직에 대한 이해를 바탕으로
+        HR 업무에 필요한 운영 역량과 커뮤니케이션 역량을 쌓아왔습니다.
       </p>
 
+    </div>
 
-      <div class="hero-bottom fade-up">
 
-        <div class="hero-meta">
+    <div class="about-lead fade-up">
+      조직의 성과는 결국<br>
+      <span>사람의 경험</span>에서 시작된다고 생각합니다.
+    </div>
 
-          <div class="meta-item">
-            <small>Focus</small>
-            <strong>HR / People</strong>
-          </div>
 
-          <div class="meta-item">
-            <small>Strength</small>
-            <strong>Communication</strong>
-          </div>
+    <div class="education-list">
 
-          <div class="meta-item">
-            <small>Perspective</small>
-            <strong>Global</strong>
-          </div>
+      <div class="education-item fade-up">
 
+        <div class="education-number">01</div>
+
+        <div class="education-school">
+          Goyang Global High School
+          <small>고양국제고등학교</small>
         </div>
 
-        <div class="scroll">
-          SCROLL ↓
+        <div class="education-detail kr">
+          국제적 시각과 외국어 역량을 기르고
+          다양한 사회적 이슈에 관심을 넓혔습니다.
         </div>
 
       </div>
 
-    </section>
+
+      <div class="education-item fade-up">
+
+        <div class="education-number">02</div>
+
+        <div class="education-school">
+          Ewha Womans University
+          <small>이화여자대학교 · 사학 / 사회학</small>
+        </div>
+
+        <div class="education-detail kr">
+          2021 – 2026<br>
+          GPA <span class="education-gpa">4.45 / 4.5</span>
+        </div>
+
+      </div>
+
+
+      <div class="education-item fade-up">
+
+        <div class="education-number">03</div>
+
+        <div class="education-school">
+          University of British Columbia
+          <small>UBC · Exchange Program</small>
+        </div>
+
+        <div class="education-detail kr">
+          January – April 2024<br>
+          다양한 문화적 배경을 가진 학생들과 교류하며
+          글로벌 커뮤니케이션 경험을 쌓았습니다.
+        </div>
+
+      </div>
+
+
+      <div class="education-item fade-up">
+
+        <div class="education-number">04</div>
+
+        <div class="education-school">
+          University of Edinburgh
+          <small>에든버러 대학교 · Language Program</small>
+        </div>
+
+        <div class="education-detail kr">
+          July 2025<br>
+          영어 학습과 팀 프로젝트를 통해
+          국제적 환경에서의 협업 경험을 쌓았습니다.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 
 
-    <!-- =========================
-         ABOUT
-    ========================= -->
+<!-- ==================================================
+     05. EXPERIENCE
+================================================== -->
 
-    <section id="about">
+<section class="experience-section" id="experience">
 
-      <div class="section-header">
+  <div class="container">
 
-        <div class="section-number">
-          01 / ABOUT
+    <div class="section-heading-row">
+
+      <div>
+
+        <div class="section-eyebrow">
+          02 / MY JOURNEY
         </div>
 
         <h2 class="section-title">
-          I look at people,<br>
-          <em>not just positions.</em>
+          Experience<span>.</span>
         </h2>
 
       </div>
 
-
-      <div class="about-grid fade-up">
-
-        <div class="about-lead">
-          조직의 성과는<br>
-          결국 <span>사람의 경험</span>에서<br>
-          시작된다고 생각합니다.
-        </div>
-
-
-        <div class="about-text">
-
-          <p>
-            저는 다양한 사람들과 협업하며
-            구성원의 입장에서 조직을 바라보는 경험을
-            쌓아왔습니다.
-          </p>
-
-          <p>
-            이화국제법학회에서 인사부장으로 활동하며
-            구성원 관리와 내부 커뮤니케이션을 경험했고,
-            이화여대 입학처 수시관리조교로서
-            지원자 데이터 관리와 면접장 및 고사장 현장 운영을 지원했습니다.
-          </p>
-
-          <p>
-            학생회 기획국장과 입학처 서포터즈 활동을 통해
-            구성원과 직접 소통하고 프로그램을 기획·운영하며
-            조직 안에서 사람을 연결하는 경험도 쌓았습니다.
-          </p>
-
-          <p>
-            저에게 HR은 단순히 제도를 운영하는 일이 아니라
-            <strong>
-              사람이 조직 안에서 더 잘 일할 수 있는 환경을
-              만드는 일
-            </strong>
-            입니다.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="principles fade-up">
-
-        <div class="principle">
-
-          <div class="principle-number">
-            01
-          </div>
-
-          <h3>Listen</h3>
-
-          <p>
-            구성원의 목소리를 먼저 듣고,
-            문제의 원인을 이해합니다.
-          </p>
-
-        </div>
-
-
-        <div class="principle">
-
-          <div class="principle-number">
-            02
-          </div>
-
-          <h3>Organize</h3>
-
-          <p>
-            흩어진 정보를 구조화하고
-            정확하고 효율적인 방식으로 정리합니다.
-          </p>
-
-        </div>
-
-
-        <div class="principle">
-
-          <div class="principle-number">
-            03
-          </div>
-
-          <h3>Improve</h3>
-
-          <p>
-            한 번의 경험으로 끝내지 않고
-            다음 과정에 개선점을 반영합니다.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         EXPERIENCE
-    ========================= -->
-
-    <section id="experience">
-
-      <div class="section-header">
-
-        <div class="section-number">
-          02 / EXPERIENCE
-        </div>
-
-        <h2 class="section-title">
-          My <em>experience.</em>
-        </h2>
-
-      </div>
-
-
-      <div class="experience-list">
-
-
-        <!-- 2025 EILS -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2025
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              이화국제법학회
-            </div>
-
-            <div class="experience-role">
-              인사부장
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              구성원 관리와 조직 운영
-            </h3>
-
-            <p>
-              학회 인사부장으로서 신규 학회원 모집과 면접 일정 조율,
-              구성원 데이터 관리 등 인사 업무를 담당했습니다.
-              또한 반복적으로 발생하는 각주 작성 오류를 줄이기 위해
-              작성 가이드와 온보딩 자료를 제작하고,
-              구성원 간 교류를 위한 행사도 기획했습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">Recruitment</span>
-              <span class="tag">Data Management</span>
-              <span class="tag">Onboarding</span>
-              <span class="tag">Event Planning</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 2025 Edinburgh -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2025
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              University of Edinburgh
-            </div>
-
-            <div class="experience-role">
-              프로젝트 팀장
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              AI를 활용한 프로젝트 운영
-            </h3>
-
-            <p>
-              사회적 약자의 이동권을 주제로 한 영상 프로젝트에서
-              팀 리더를 맡았습니다.
-              생성형 AI를 활용해 영국의 이동권 정책과 사례를 조사하고,
-              AI가 제시한 정보를 현장 인터뷰와 비교·검증했습니다.
-              팀원들의 의견을 조율하며 최종 결과물을 완성했습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">AI</span>
-              <span class="tag">Team Leadership</span>
-              <span class="tag">Research</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 2024 UBC -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2024
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              University of British Columbia
-            </div>
-
-            <div class="experience-role">
-              교환학생 네트워킹 프로그램 기획팀원
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              교환학생 네트워킹 프로그램 기획
-            </h3>
-
-            <p>
-              다양한 국적의 학생들이 서로 교류하고
-              새로운 환경에 적응할 수 있도록 네트워킹 프로그램 기획에 참여했습니다.
-              7명의 기획팀과 함께 50명 이상의 학생이 참여하는 행사를 준비하며
-              참여자 간 자연스러운 소통과 교류를 지원했습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">Event Planning</span>
-              <span class="tag">Global Communication</span>
-              <span class="tag">Collaboration</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 2023 Admissions Office -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2023
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              이화여대 입학처
-            </div>
-
-            <div class="experience-role">
-              수시관리조교
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              지원자 데이터 관리 및 현장 운영 지원
-            </h3>
-
-            <p>
-              6개 전형의 지원자 1,836명에 대한 서류 관리와
-              지원자 데이터 확인 업무를 수행했습니다.
-              또한 면접장 및 고사장 현장 운영을 지원하며
-              전형이 원활하게 진행될 수 있도록 뒷받침했습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">HR Operations</span>
-              <span class="tag">Data Management</span>
-              <span class="tag">On-site Operations</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 2022-2023 Humanities Career Reporter -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2022–2023
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              이화여대 인문커리어
-            </div>
-
-            <div class="experience-role">
-              인문커리어 리포터
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              진로 정보 콘텐츠 기획 및 제작
-            </h3>
-
-            <p>
-              인문대 학생들에게 필요한 진로·취업 정보를 전달하기 위해
-              관련 정보를 조사하고 콘텐츠를 기획·제작했습니다.
-              학생들의 관심사와 정보 수요를 고려해 내용을 구성하며
-              대상자 관점에서 정보를 전달하는 경험을 쌓았습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">Content Planning</span>
-              <span class="tag">Research</span>
-              <span class="tag">Communication</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 2021-2022 Student Council -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2021–2022
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              이화여대 인문과학대학 학생회
-            </div>
-
-            <div class="experience-role">
-              기획국장
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              구성원 의견을 반영한 조직 운영
-            </h3>
-
-            <p>
-              학생회 기획국장으로서 행사와 프로그램을 기획하고
-              구성원들의 의견을 조율했습니다.
-              다양한 이해관계자의 의견을 수렴하고 실제 프로그램에
-              반영하며 조직 구성원의 참여를 이끌었습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">People & Culture</span>
-              <span class="tag">Planning</span>
-              <span class="tag">Coordination</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 2021-2022 Admissions Supporter -->
-
-        <div class="experience-item fade-up">
-
-          <div class="experience-date">
-            2021–2022
-          </div>
-
-          <div>
-
-            <div class="experience-company">
-              이화여대 입학처
-            </div>
-
-            <div class="experience-role">
-              입학처 서포터즈
-            </div>
-
-          </div>
-
-          <div class="experience-content">
-
-            <h3>
-              지원자 관점의 커뮤니케이션
-            </h3>
-
-            <p>
-              입학 관련 콘텐츠 제작과 홍보 활동을 수행하며
-              지원자가 필요로 하는 정보를 파악하고
-              이해하기 쉽게 전달했습니다.
-              대상자의 관점에서 경험을 바라보는
-              커뮤니케이션 역량을 키웠습니다.
-            </p>
-
-            <div class="tag-wrap">
-
-              <span class="tag">Talent Experience</span>
-              <span class="tag">Communication</span>
-              <span class="tag">Content</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         HR EXPERTISE
-    ========================= -->
-
-    <section id="expertise">
-
-      <div class="section-header">
-
-        <div class="section-number">
-          03 / HR EXPERTISE
-        </div>
-
-        <h2 class="section-title">
-          Where my experience<br>
-          <em>meets HR.</em>
-        </h2>
-
-      </div>
-
-
-      <div class="expertise-grid">
-
-
-        <!-- AXIS 1 -->
-
-        <div class="expertise-card fade-up">
-
-          <div class="expertise-number">
-            01 / TALENT
-          </div>
-
-          <h3>
-            Talent Acquisition
-            & Onboarding
-          </h3>
-
-          <div class="korean-title">
-            인재 영입 및 온보딩
-          </div>
-
-          <p>
-            사람과 조직의 첫 접점에서
-            대상자가 필요로 하는 정보를 정확하게 전달하고,
-            상대방의 관점에서 경험을 설계하는 역량을 갖추고 있습니다.
-          </p>
-
-          <div class="related">
-
-            <div class="related-label">
-              RELATED EXPERIENCE
-            </div>
-
-            <strong>
-              이화국제법학회 인사부장
-              · 이화여대 입학처 서포터즈
-            </strong>
-
-            <div class="related-detail">
-              지원자 관점의 콘텐츠 제작 및 정보 전달
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- AXIS 2 -->
-
-        <div class="expertise-card fade-up">
-
-          <div class="expertise-number">
-            02 / OPERATIONS
-          </div>
-
-          <h3>
-            HR Operations
-            & C&B
-          </h3>
-
-          <div class="korean-title">
-            인사 운영 및 보상·평가
-          </div>
-
-          <p>
-            인사 운영에서는 정확성과 안정성이
-            중요한 기반이라고 생각합니다.
-            데이터를 꼼꼼하게 관리하고 반복 업무를
-            체계적으로 수행할 수 있습니다.
-          </p>
-
-          <div class="related">
-
-            <div class="related-label">
-              RELATED EXPERIENCE
-            </div>
-
-            <strong>
-              이화국제법학회 인사부장
-              · 인문과학대학 학생회 기획국장
-            </strong>
-
-            <div class="related-detail">
-              지원자 데이터 관리 및 행정 데이터 운영
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- AXIS 3 -->
-
-        <div class="expertise-card fade-up">
-
-          <div class="expertise-number">
-            03 / CULTURE
-          </div>
-
-          <h3>
-            People
-            & Culture
-          </h3>
-
-          <div class="korean-title">
-            조직문화 및 사내 커뮤니케이션
-          </div>
-
-          <p>
-            구성원의 의견을 듣고 조직 안에서
-            더 잘 소통하고 협업할 수 있는 환경을 만드는 데
-            강점이 있습니다.
-          </p>
-
-          <div class="related">
-
-            <div class="related-label">
-              RELATED EXPERIENCE
-            </div>
-
-            <strong>
-              이화국제법학회 인사부장
-              · 인문과학대학 학생회 기획국장
-            </strong>
-
-            <div class="related-detail">
-              구성원 관리 · 내부 커뮤니케이션 · 행사 기획
-            </div>
-
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         SKILLS
-    ========================= -->
-
-    <section id="skills">
-
-      <div class="section-header">
-
-        <div class="section-number">
-          04 / SKILLS
-        </div>
-
-        <h2 class="section-title">
-          Tools for<br>
-          <em>better work.</em>
-        </h2>
-
-      </div>
-
-
-      <p class="skills-intro fade-up">
-        문서 작성과 데이터 관리부터 콘텐츠 제작, 웹사이트 구현까지
-        다양한 업무 환경에 필요한 도구를 활용할 수 있습니다.
-        각 도구의 특성에 맞춰 정보를 정리하고, 업무 목적에 맞는 결과물을 만드는 데 활용합니다.
+      <p class="section-description kr">
+        다양한 조직과 프로젝트에서 사람을 만나고,
+        업무를 기획하고 운영하며 쌓아온 경험을 소개합니다.
       </p>
 
+    </div>
 
-      <div class="skills-list">
+
+    <div class="experience-list">
 
 
-        <div class="skill-row fade-up">
+      <!-- 01 Edinburgh -->
 
-          <div class="skill-category">
-            <strong>OA</strong>
-            <span>문서 작성 · 데이터 관리 · 업무 지원</span>
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          JUL 2025
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            University of Edinburgh
           </div>
 
-          <div class="skill-items">
-
-            <span class="skill-item">Microsoft Word</span>
-            <span class="skill-item">Microsoft Excel</span>
-            <span class="skill-item">Microsoft PowerPoint</span>
-            <span class="skill-item">Microsoft Outlook</span>
-            <span class="skill-item">아래아 한글</span>
-            <span class="skill-item">웹 브라우저</span>
-
+          <div class="experience-role">
+            English Language Program
           </div>
 
         </div>
 
+        <div class="experience-info">
 
+          <h3>글로벌 환경에서의 프로젝트 협업</h3>
 
-        <div class="skill-row fade-up">
+          <p class="kr">
+            어학연수 기간 중 사회적 소수자의 이동권을 주제로
+            5인 팀 프로젝트를 이끌었습니다.
+            생성형 AI를 활용한 정책 조사와 현장 검증을 진행하고,
+            2분 50초 분량의 영상을 제작했습니다.
+            경기도미래세대재단 대표이사장상을 수상했습니다.
+          </p>
 
-          <div class="skill-category">
-            <strong>Web Development</strong>
-            <span>웹사이트 구현 · 관리</span>
-          </div>
-
-          <div class="skill-items">
-
-            <span class="skill-item">JavaScript</span>
-            <span class="skill-item">HTML</span>
-            <span class="skill-item">CSS</span>
-            <span class="skill-item">GitHub</span>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="skill-row fade-up">
-
-          <div class="skill-category">
-            <strong>Graphic & Video</strong>
-            <span>그래픽 디자인 · 영상 제작</span>
-          </div>
-
-          <div class="skill-items">
-
-            <span class="skill-item">Adobe Photoshop</span>
-            <span class="skill-item">Canva</span>
-            <span class="skill-item">MiriCanvas</span>
-            <span class="skill-item">Mangoboard</span>
-            <span class="skill-item">Adobe Premiere Pro</span>
-
+          <div class="experience-tags">
+            <span>Project Leadership</span>
+            <span>Research</span>
+            <span>AI Tools</span>
+            <span>Communication</span>
           </div>
 
         </div>
 
+      </article>
 
 
-        <div class="skill-row fade-up">
+      <!-- 02 EILS -->
 
-          <div class="skill-category">
-            <strong>Collaboration & Data</strong>
-            <span>협업 · 프로젝트 관리 · 데이터 분석</span>
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          2025
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            Ewha International Law Society
           </div>
 
-          <div class="skill-items">
-
-            <span class="skill-item">Google Sheets</span>
-            <span class="skill-item">Google Docs</span>
-            <span class="skill-item">Google Slides</span>
-            <span class="skill-item">Google Drive</span>
-            <span class="skill-item">Google Forms</span>
-            <span class="skill-item">Google Meet</span>
-            <span class="skill-item">Gmail</span>
-            <span class="skill-item">Notion</span>
-            <span class="skill-item">Data Analytics</span>
-
+          <div class="experience-role">
+            인사부장 · HR Director
           </div>
 
         </div>
 
+        <div class="experience-info">
 
-      </div>
+          <h3>채용 및 구성원 운영 체계화</h3>
 
-    </section>
+          <p class="kr">
+            학회 인사부장으로서 신규 학회원 모집과 면접 일정 조율,
+            구성원 데이터 관리, 학회 행사 기획을 담당했습니다.
+            신규 구성원의 원활한 적응을 위해 각주 작성 가이드와
+            온보딩 자료를 제작했습니다.
+          </p>
+
+          <div class="experience-tags">
+            <span>Talent Acquisition</span>
+            <span>HR Operations</span>
+            <span>Onboarding</span>
+            <span>Data Management</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- 03 UBC -->
+
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          JAN – APR 2024
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            University of British Columbia
+          </div>
+
+          <div class="experience-role">
+            Exchange Student
+          </div>
+
+        </div>
+
+        <div class="experience-info">
+
+          <h3>다국적 학생들과의 교류 및 협업</h3>
+
+          <p class="kr">
+            교환학생으로 수학하며 국제법 관련 활동에 참여했습니다.
+            7명의 기획팀과 함께 50명 이상의 학생이 참여하는
+            네트워킹 프로그램 기획에도 참여했습니다.
+          </p>
+
+          <div class="experience-tags">
+            <span>Global Communication</span>
+            <span>Networking</span>
+            <span>Collaboration</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- 04 Admissions Assistant -->
+
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          2023
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            Ewha Womans University
+          </div>
+
+          <div class="experience-role">
+            입학처 수시전형관리조교
+          </div>
+
+        </div>
+
+        <div class="experience-info">
+
+          <h3>대규모 지원자 데이터 관리 및 전형 운영</h3>
+
+          <p class="kr">
+            6개 전형의 지원자 1,836명에 대한 서류와 데이터를 관리했습니다.
+            면접장 및 고사장 현장 운영을 지원하며
+            정확한 정보 관리와 안정적인 전형 운영을 뒷받침했습니다.
+          </p>
+
+          <div class="experience-tags">
+            <span>Data Management</span>
+            <span>HR Operations</span>
+            <span>On-site Operations</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- 05 Career Reporter -->
+
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          2022 – 2023
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            Ewha Womans University
+          </div>
+
+          <div class="experience-role">
+            인문커리어 리포터
+          </div>
+
+        </div>
+
+        <div class="experience-info">
+
+          <h3>진로 정보 콘텐츠 기획 및 제작</h3>
+
+          <p class="kr">
+            인문대 학생들에게 필요한 진로 및 커리어 정보를 조사하고,
+            관련 콘텐츠를 기획·제작했습니다.
+            정보 수요자의 관점에서 내용을 구성하고 전달하는 경험을 쌓았습니다.
+          </p>
+
+          <div class="experience-tags">
+            <span>Content Planning</span>
+            <span>Research</span>
+            <span>Communication</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- 06 Admissions Supporter -->
+
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          2021 – 2022
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            Ewha Womans University
+          </div>
+
+          <div class="experience-role">
+            입학처 서포터즈
+          </div>
+
+        </div>
+
+        <div class="experience-info">
+
+          <h3>지원자 관점의 정보 전달 및 콘텐츠 제작</h3>
+
+          <p class="kr">
+            온라인 멘토링과 입학 관련 콘텐츠 제작에 참여했습니다.
+            지원자들이 필요로 하는 정보를 정리하고,
+            이해하기 쉬운 방식으로 전달하는 활동을 수행했습니다.
+          </p>
+
+          <div class="experience-tags">
+            <span>Communication</span>
+            <span>Content Creation</span>
+            <span>Mentoring</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- 07 Student Council -->
+
+      <article class="experience-item fade-up">
+
+        <div class="experience-date">
+          2021 – 2022
+        </div>
+
+        <div>
+
+          <div class="experience-organization">
+            Ewha Womans University
+          </div>
+
+          <div class="experience-role">
+            인문과학대학 학생회 기획국장
+          </div>
+
+        </div>
+
+        <div class="experience-info">
+
+          <h3>구성원 의견을 반영한 행사 기획 및 운영</h3>
+
+          <p class="kr">
+            학생회 기획국장으로서 학생들의 의견을 수렴하고
+            축제 프로그램을 기획·운영했습니다.
+            약 80명의 학생을 대상으로 설문조사를 실시하고,
+            5개 프로그램을 운영해 축제 만족도를 4.1점에서 4.6점으로 개선했습니다.
+          </p>
+
+          <div class="experience-tags">
+            <span>Planning</span>
+            <span>People & Culture</span>
+            <span>Event Management</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+    </div>
+
+  </div>
+
+</section>
 
 
 
-    <!-- =========================
-         PERSPECTIVE & VALUES
-    ========================= -->
+<!-- ==================================================
+     06. CORE COMPETENCIES
+================================================== -->
 
-    <section class="values" id="perspective">
+<section class="competencies-section" id="competencies">
 
-      <div class="section-header">
+  <div class="container">
 
-        <div class="section-number">
-          05 / PERSPECTIVE & VALUES
+    <div class="competencies-header">
+
+      <div>
+
+        <div class="section-eyebrow">
+          03 / WHAT I BRING
         </div>
 
         <h2 class="section-title">
-          How I think<br>
-          <em>about people.</em>
+          Core Competencies<span>.</span>
         </h2>
 
       </div>
 
+      <p class="competencies-description kr">
+        HR 업무에 필요한 네 가지 역량과
+        이를 증명하는 주요 프로젝트를 소개합니다.
+      </p>
 
-      <!-- GLOBAL PERSPECTIVE -->
+    </div>
 
-      <div class="global-note fade-up">
 
-        <div class="global-note-label">
-          GLOBAL PERSPECTIVE
-        </div>
+    <!-- FOUR COMPETENCIES -->
 
-        <h3>
-          Connecting people across perspectives.
-        </h3>
+    <div class="competency-grid">
 
-        <p>
-          UBC 교환학생과 Edinburgh 프로그램, CNN Seoul Bureau 인턴 경험을 통해
-          서로 다른 문화와 관점을 가진 사람들과 협업하고 소통하는 경험을 쌓았습니다.
-          이러한 글로벌 커뮤니케이션 역량을 바탕으로 다양한 배경의 구성원이
-          함께 일하는 조직을 이해합니다.
+
+      <div class="competency-card fade-up">
+
+        <div class="competency-number">01</div>
+
+        <h3>METICULOUSNESS · 꼼꼼함</h3>
+
+        <p class="kr">
+          세부 사항까지 확인하고
+          정확한 운영 기준을 지킵니다.
         </p>
 
       </div>
 
 
-      <div class="value-grid">
+      <div class="competency-card fade-up">
 
+        <div class="competency-number">02</div>
 
-        <div class="value fade-up">
+        <h3>EXECUTION · 실행력</h3>
 
-          <div class="value-num">
-            01
-          </div>
-
-          <h3>
-            People <span>first.</span>
-          </h3>
-
-          <p>
-            제도보다 먼저 사람을 생각합니다.
-            같은 제도라도 구성원이 어떻게 경험하는지에 따라
-            조직에 미치는 영향은 달라진다고 믿습니다.
-          </p>
-
-        </div>
-
-
-
-        <div class="value fade-up">
-
-          <div class="value-num">
-            02
-          </div>
-
-          <h3>
-            Details <span>matter.</span>
-          </h3>
-
-          <p>
-            HR에서는 작은 데이터 하나와
-            한 번의 커뮤니케이션도 중요하다고 생각합니다.
-            반복되는 업무일수록 정확성과 책임감을 가지고 처리합니다.
-          </p>
-
-        </div>
-
-
-
-        <div class="value fade-up">
-
-          <div class="value-num">
-            03
-          </div>
-
-          <h3>
-            Always <span>learn.</span>
-          </h3>
-
-          <p>
-            모든 경험에서 배움을 찾습니다.
-            잘된 결과뿐 아니라 아쉬웠던 과정에서도
-            다음에 더 나은 방법을 발견합니다.
-          </p>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         BACKGROUND
-    ========================= -->
-
-    <section id="background">
-
-      <div class="section-header">
-
-        <div class="section-number">
-          06 / BACKGROUND
-        </div>
-
-        <h2 class="section-title">
-          My <em>background.</em>
-        </h2>
+        <p class="kr">
+          문제를 발견하는 데 그치지 않고
+          개선을 실행합니다.
+        </p>
 
       </div>
 
 
-      <div class="education">
+      <div class="competency-card fade-up">
+
+        <div class="competency-number">03</div>
+
+        <h3>COMMUNICATION · 커뮤니케이션</h3>
+
+        <p class="kr">
+          상대의 입장을 살피고
+          명확하게 소통합니다.
+        </p>
+
+      </div>
 
 
-        <div class="edu-card fade-up">
+      <div class="competency-card fade-up">
 
-          <div class="edu-year">
-            2021 — 2026
-          </div>
+        <div class="competency-number">04</div>
 
-          <h3>
-            Ewha Womans University
-          </h3>
+        <h3>BRANDING · 브랜딩</h3>
 
-          <p>
-            History & Sociology
-          </p>
+        <p class="kr">
+          조직의 가치와 매력을
+          효과적으로 전달합니다.
+        </p>
+
+      </div>
+
+
+    </div>
+
+
+    <!-- FILTER -->
+
+    <div class="project-filter">
+
+      <button class="filter-btn active" data-filter="all">
+        ALL PROJECTS
+      </button>
+
+      <button class="filter-btn" data-filter="meticulousness">
+        01 METICULOUSNESS
+      </button>
+
+      <button class="filter-btn" data-filter="execution">
+        02 EXECUTION
+      </button>
+
+      <button class="filter-btn" data-filter="communication">
+        03 COMMUNICATION
+      </button>
+
+      <button class="filter-btn" data-filter="branding">
+        04 BRANDING
+      </button>
+
+    </div>
+
+
+    <!-- PROJECT GRID -->
+
+    <div class="project-grid">
+
+
+      <!-- PROJECT 01 -->
+
+      <article class="project-card fade-up"
+        data-category="meticulousness execution">
+
+        <div class="project-visual">
+
+          <span class="project-index">01</span>
+
+          <div class="project-icon">▤</div>
+
+          <span class="project-tag">꼼꼼함</span>
 
         </div>
 
+        <div class="project-content">
 
-
-        <div class="edu-card fade-up">
-
-          <div class="edu-year">
-            2024
+          <div class="project-organization">
+            Ewha International Law Society
           </div>
 
-          <h3>
+          <h3>지원자 30명의 면접 일정 체계화</h3>
+
+          <p class="project-summary kr">
+            평가 기준을 통일하고 면접 일정 조율 과정을 효율화했습니다.
+          </p>
+
+          <div class="project-result">
+            ✦ 면접 일정 조율 1시간 → 20분
+          </div>
+
+          <div class="project-footer">
+
+            <span>HR Director · 2025</span>
+
+            <button class="project-open"
+              data-project="project1"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 02 -->
+
+      <article class="project-card fade-up"
+        data-category="meticulousness execution">
+
+        <div class="project-visual">
+
+          <span class="project-index">02</span>
+
+          <div class="project-icon">⌕</div>
+
+          <span class="project-tag">실행력</span>
+
+        </div>
+
+        <div class="project-content">
+
+          <div class="project-organization">
+            Ewha International Law Society
+          </div>
+
+          <h3>각주 작성 가이드 및 온보딩 자료 제작</h3>
+
+          <p class="project-summary kr">
+            반복되는 작성 오류를 줄이기 위해 일관된 가이드라인을 제작했습니다.
+          </p>
+
+          <div class="project-result">
+            ✦ 평균 벌점 8점 → 3점
+          </div>
+
+          <div class="project-footer">
+
+            <span>HR Director · 2025</span>
+
+            <button class="project-open"
+              data-project="project2"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 03 -->
+
+      <article class="project-card fade-up"
+        data-category="execution communication">
+
+        <div class="project-visual">
+
+          <span class="project-index">03</span>
+
+          <div class="project-icon">◎</div>
+
+          <span class="project-tag">실행력</span>
+
+        </div>
+
+        <div class="project-content">
+
+          <div class="project-organization">
+            Ewha Womans University · Humanities Student Council
+          </div>
+
+          <h3>학생 의견을 반영한 축제 프로그램 개선</h3>
+
+          <p class="project-summary kr">
+            설문조사를 바탕으로 학생들의 수요를 파악하고 프로그램을 기획했습니다.
+          </p>
+
+          <div class="project-result">
+            ✦ 만족도 4.1 → 4.6
+          </div>
+
+          <div class="project-footer">
+
+            <span>Planning Director · 2021–2022</span>
+
+            <button class="project-open"
+              data-project="project3"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 04 -->
+
+      <article class="project-card fade-up"
+        data-category="meticulousness execution">
+
+        <div class="project-visual">
+
+          <span class="project-index">04</span>
+
+          <div class="project-icon">▦</div>
+
+          <span class="project-tag">꼼꼼함</span>
+
+        </div>
+
+        <div class="project-content">
+
+          <div class="project-organization">
+            Ewha Womans University · Admissions Office
+          </div>
+
+          <h3>1,836명 지원자 데이터 관리</h3>
+
+          <p class="project-summary kr">
+            6개 전형의 지원자 서류와 데이터를 정확하게 관리했습니다.
+          </p>
+
+          <div class="project-result">
+            ✦ 1,836명 · 6개 전형
+          </div>
+
+          <div class="project-footer">
+
+            <span>Admissions Assistant · 2023</span>
+
+            <button class="project-open"
+              data-project="project4"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 05 -->
+
+      <article class="project-card fade-up"
+        data-category="communication branding">
+
+        <div class="project-visual">
+
+          <span class="project-index">05</span>
+
+          <div class="project-icon">◉</div>
+
+          <span class="project-tag">커뮤니케이션</span>
+
+        </div>
+
+        <div class="project-content">
+
+          <div class="project-organization">
             University of British Columbia
-          </h3>
+          </div>
 
-          <p>
-            Exchange Program
+          <h3>글로벌 학생 네트워킹 프로그램 기획</h3>
+
+          <p class="project-summary kr">
+            다양한 국적의 학생들이 교류할 수 있는 네트워킹 프로그램을 준비했습니다.
           </p>
+
+          <div class="project-result">
+            ✦ 50명 이상 참여
+          </div>
+
+          <div class="project-footer">
+
+            <span>Planning Team · 2024</span>
+
+            <button class="project-open"
+              data-project="project5"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
 
         </div>
 
+      </article>
 
 
-        <div class="edu-card fade-up">
+      <!-- PROJECT 06 -->
 
-          <div class="edu-year">
-            2025
+      <article class="project-card fade-up"
+        data-category="communication branding">
+
+        <div class="project-visual">
+
+          <span class="project-index">06</span>
+
+          <div class="project-icon">✳</div>
+
+          <span class="project-tag">브랜딩</span>
+
+        </div>
+
+        <div class="project-content">
+
+          <div class="project-organization">
+            Ewha Womans University · Admissions Office
           </div>
 
-          <h3>
+          <h3>지원자 관점의 입학 정보 콘텐츠 제작</h3>
+
+          <p class="project-summary kr">
+            지원자에게 필요한 정보를 이해하기 쉽게 전달하는 콘텐츠를 제작했습니다.
+          </p>
+
+          <div class="project-result">
+            ✦ 콘텐츠 조회수 1,900회
+          </div>
+
+          <div class="project-footer">
+
+            <span>Admissions Supporter · 2021–2022</span>
+
+            <button class="project-open"
+              data-project="project6"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 07 -->
+
+      <article class="project-card fade-up"
+        data-category="communication execution">
+
+        <div class="project-visual">
+
+          <span class="project-index">07</span>
+
+          <div class="project-icon">▷</div>
+
+          <span class="project-tag">커뮤니케이션</span>
+
+        </div>
+
+        <div class="project-content">
+
+          <div class="project-organization">
             University of Edinburgh
-          </h3>
-
-          <p>
-            English Language Program
-          </p>
-
-        </div>
-
-
-
-        <div class="edu-card fade-up">
-
-          <div class="edu-year">
-            HIGH SCHOOL
           </div>
 
-          <h3>
-            Goyang Global High School
-          </h3>
+          <h3>사회적 소수자의 이동권 영상 프로젝트</h3>
 
-          <p>
-            International Studies
+          <p class="project-summary kr">
+            글로벌 팀 프로젝트를 이끌며 조사와 현장 검증을 거쳐 영상을 제작했습니다.
           </p>
+
+          <div class="project-result">
+            ✦ 경기도미래세대재단 대표이사장상
+          </div>
+
+          <div class="project-footer">
+
+            <span>Project Team Leader · 2025</span>
+
+            <button class="project-open"
+              data-project="project7"
+              aria-label="프로젝트 상세 보기">
+              ↗
+            </button>
+
+          </div>
 
         </div>
 
+      </article>
 
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     07. PROJECT DETAIL MODAL
+================================================== -->
+
+<div class="project-modal" id="projectModal">
+
+  <div class="modal-overlay"></div>
+
+  <div class="modal-container">
+
+    <button class="modal-close" aria-label="닫기">
+      ×
+    </button>
+
+    <div class="modal-body" id="modalBody"></div>
+
+  </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     08. TOOLS I USE
+================================================== -->
+
+<section class="tools-section" id="tools">
+
+  <div class="container">
+
+    <div class="tools-header">
+
+      <div class="section-eyebrow">
+        04 / MY TOOLKIT
       </div>
 
-    </section>
-
-
-
-    <!-- =========================
-         CONTACT
-    ========================= -->
-
-    <section id="contact" class="contact">
-
-      <div class="contact-label">
-        Let's work together
-      </div>
-
-      <h2>
-        Let's build a<br>
-        better <em>employee experience.</em>
+      <h2 class="section-title">
+        Tools I Use<span>.</span>
       </h2>
 
-      <div class="contact-info">
+      <p class="tools-description kr">
+        업무의 목적과 특성에 맞는 다양한 도구를 활용합니다.
+        문서 작성, 데이터 관리, 콘텐츠 제작부터 웹사이트 구현까지
+        필요한 도구를 직접 활용하고 있습니다.
+      </p>
 
-        <a
-          class="contact-link"
-          href="mailto:jyoungseon8@gmail.com"
-        >
-          jyoungseon8@gmail.com
-        </a>
+    </div>
 
-        <a
-          class="contact-link"
-          href="#top"
-        >
-          Back to top ↑
-        </a>
+
+    <!-- TOOL FILTERS -->
+
+    <div class="tool-filters">
+
+      <button class="tool-filter active" data-tool="all">
+        ALL
+      </button>
+
+      <button class="tool-filter" data-tool="oa">
+        OA
+      </button>
+
+      <button class="tool-filter" data-tool="language">
+        LANGUAGE
+      </button>
+
+      <button class="tool-filter" data-tool="design">
+        GRAPHIC
+      </button>
+
+      <button class="tool-filter" data-tool="other">
+        OTHERS
+      </button>
+
+    </div>
+
+
+    <!-- TOOLS TABLE -->
+
+    <div class="tools-table-wrap">
+
+      <table class="tools-table">
+
+        <thead>
+
+          <tr>
+            <th>구분</th>
+            <th>프로그램명</th>
+            <th>사용 시작 년도</th>
+            <th>관련 자격증</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+
+          <tr data-tool-category="oa">
+            <td><span class="tool-category cat-oa">OA</span></td>
+            <td>Microsoft Office Suite (Word, Excel, PowerPoint, Outlook)</td>
+            <td>11년 이상</td>
+            <td>ITQ 한글·파워포인트</td>
+          </tr>
+
+          <tr data-tool-category="oa">
+            <td><span class="tool-category cat-oa">OA</span></td>
+            <td>아래아 한글</td>
+            <td>11년 이상</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="oa">
+            <td><span class="tool-category cat-oa">OA</span></td>
+            <td>웹 브라우저</td>
+            <td>11년 이상</td>
+            <td>ITQ 인터넷</td>
+          </tr>
+
+          <tr data-tool-category="language">
+            <td><span class="tool-category cat-language">언어</span></td>
+            <td>JavaScript</td>
+            <td>2026년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="language">
+            <td><span class="tool-category cat-language">언어</span></td>
+            <td>HTML</td>
+            <td>2026년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="language">
+            <td><span class="tool-category cat-language">언어</span></td>
+            <td>CSS</td>
+            <td>2026년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="language">
+            <td><span class="tool-category cat-language">언어</span></td>
+            <td>GitHub</td>
+            <td>2026년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="design">
+            <td><span class="tool-category cat-design">그래픽</span></td>
+            <td>Adobe Photoshop</td>
+            <td>2021년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="design">
+            <td><span class="tool-category cat-design">그래픽</span></td>
+            <td>Canva</td>
+            <td>2021년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="design">
+            <td><span class="tool-category cat-design">그래픽</span></td>
+            <td>MiriCanvas</td>
+            <td>2021년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="design">
+            <td><span class="tool-category cat-design">그래픽</span></td>
+            <td>Mangoboard</td>
+            <td>2021년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="design">
+            <td><span class="tool-category cat-design">그래픽</span></td>
+            <td>Adobe Premiere Pro</td>
+            <td>2021년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="other">
+            <td><span class="tool-category cat-other">기타</span></td>
+            <td>Google Workspace (Sheets, Docs, Slides, Drive, Forms, Meet, Gmail)</td>
+            <td>2018년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="other">
+            <td><span class="tool-category cat-other">기타</span></td>
+            <td>Notion</td>
+            <td>2021년</td>
+            <td>-</td>
+          </tr>
+
+          <tr data-tool-category="other">
+            <td><span class="tool-category cat-other">기타</span></td>
+            <td>Data Analytics</td>
+            <td>2021년</td>
+            <td>GAIQ</td>
+          </tr>
+
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     09. MY PERSPECTIVE
+================================================== -->
+
+<section class="perspective-section" id="perspective">
+
+  <div class="container">
+
+    <div class="section-eyebrow">
+      05 / MY PHILOSOPHY
+    </div>
+
+    <h2 class="section-title">
+      My Perspective<span>.</span>
+    </h2>
+
+
+    <p class="perspective-intro">
+      사람은 조직을 구성하는 가장 중요한 요소이자,
+      조직이 존재하는 이유라고 생각합니다.
+      HR은 단순히 인사 제도를 운영하는 역할을 넘어,
+      구성원이 자신의 역량을 발휘하고 조직과 함께 성장할 수 있도록
+      환경과 경험을 설계하는 일입니다.
+    </p>
+
+
+    <div class="perspective-grid">
+
+
+      <div class="perspective-card fade-up">
+
+        <div class="perspective-number">
+          01 / PEOPLE
+        </div>
+
+        <h3>What is People?</h3>
+
+        <p>
+          사람은 단순히 관리의 대상이 아닙니다.
+          각자 다른 경험과 가치관, 역량을 가진 주체입니다.
+          구성원을 이해하는 것에서부터 좋은 조직의 출발점이 만들어진다고 생각합니다.
+        </p>
 
       </div>
 
-    </section>
 
-  </main>
+      <div class="perspective-card fade-up">
 
+        <div class="perspective-number">
+          02 / HR
+        </div>
 
+        <h3>What is HR?</h3>
 
-  <!-- =========================
-       FOOTER
-  ========================= -->
+        <p>
+          HR은 사람과 조직 사이의 연결을 설계하는 일입니다.
+          채용과 인사 운영, 교육과 조직문화 등
+          다양한 영역을 통해 구성원과 조직이 함께 성장하도록 지원합니다.
+        </p>
 
-  <footer>
-
-    <span>
-      © 2026 YOUNGSEON JUNG.
-    </span>
-
-    <span>
-      HR PORTFOLIO
-    </span>
-
-  </footer>
+      </div>
 
 
+      <div class="perspective-card fade-up">
 
-  <!-- =========================
-       JAVASCRIPT
-  ========================= -->
+        <div class="perspective-number">
+          03 / ORGANIZATION
+        </div>
 
-  <script>
+        <h3>What makes a good organization?</h3>
 
-    /* MOBILE MENU */
+        <p>
+          좋은 조직은 구성원이 자신의 역할을 이해하고,
+          서로 신뢰하며, 역량을 충분히 발휘할 수 있는 환경을 갖춘 곳이라고 생각합니다.
+        </p>
 
-    const menuBtn =
-      document.querySelector(".menu-btn");
-
-    const navLinks =
-      document.querySelector(".nav-links");
+      </div>
 
 
-    menuBtn.addEventListener("click", () => {
+      <div class="perspective-card fade-up">
 
-      navLinks.classList.toggle("active");
+        <div class="perspective-number">
+          04 / MY PRINCIPLE
+        </div>
 
-      menuBtn.textContent =
-        navLinks.classList.contains("active")
-          ? "×"
-          : "☰";
+        <h3>People first, process matters.</h3>
+
+        <p>
+          사람을 중심에 두되, 이를 뒷받침하는 과정과 시스템 역시 중요합니다.
+          구성원에게 좋은 경험을 제공하기 위해서는
+          세심하고 체계적인 운영이 함께해야 한다고 믿습니다.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     10. CONTACT
+================================================== -->
+
+<section class="contact-section" id="contact">
+
+  <div class="container">
+
+    <div class="contact-eyebrow">
+      06 / GET IN TOUCH
+    </div>
+
+    <h2 class="contact-title">
+      Let's build<br>
+      something <span>better.</span>
+    </h2>
+
+
+    <div class="contact-links">
+
+      <a
+        href="mailto:jyoungseon8@gmail.com"
+        class="contact-link"
+      >
+        EMAIL ↗
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/youngseon/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-link"
+      >
+        LINKEDIN ↗
+      </a>
+
+      <a
+        href="https://jyoungseon.github.io/hrdesign/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-link"
+      >
+        HR DESIGN ↗
+      </a>
+
+    </div>
+
+
+    <div class="contact-footer">
+
+      <span>
+        © 2026 YOUNGSEON JUNG.
+      </span>
+
+      <span>
+        HR PORTFOLIO
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+
+<!-- ==================================================
+     11. JAVASCRIPT
+================================================== -->
+
+<script>
+
+
+/* ==========================================
+   COMPANY BRANDING SETTINGS
+========================================== */
+
+const setupScreen =
+  document.getElementById("setupScreen");
+
+const primaryPicker =
+  document.getElementById("primaryPicker");
+
+const primaryHex =
+  document.getElementById("primaryHex");
+
+const secondaryPicker =
+  document.getElementById("secondaryPicker");
+
+const secondaryHex =
+  document.getElementById("secondaryHex");
+
+const primaryPreview =
+  document.getElementById("primaryPreview");
+
+const secondaryPreview =
+  document.getElementById("secondaryPreview");
+
+const companyNameInput =
+  document.getElementById("companyName");
+
+
+function isValidHex(value) {
+  return /^#[0-9A-Fa-f]{6}$/.test(value);
+}
+
+
+function applyBrandColors(primary, secondary) {
+
+  if (!isValidHex(primary) || !isValidHex(secondary)) {
+    return false;
+  }
+
+  document.documentElement.style.setProperty(
+    "--primary",
+    primary
+  );
+
+  document.documentElement.style.setProperty(
+    "--secondary",
+    secondary
+  );
+
+  primaryPicker.value = primary;
+  primaryHex.value = primary.toUpperCase();
+
+  secondaryPicker.value = secondary;
+  secondaryHex.value = secondary.toUpperCase();
+
+  primaryPreview.style.background = primary;
+  primaryPreview.style.color = "#FFFFFF";
+
+  secondaryPreview.style.background = secondary;
+
+  document.getElementById(
+    "primaryPreviewText"
+  ).textContent = primary.toUpperCase();
+
+  document.getElementById(
+    "secondaryPreviewText"
+  ).textContent = secondary.toUpperCase();
+
+  return true;
+
+}
+
+
+primaryPicker.addEventListener("input", () => {
+
+  primaryHex.value =
+    primaryPicker.value.toUpperCase();
+
+  applyBrandColors(
+    primaryPicker.value,
+    secondaryPicker.value
+  );
+
+});
+
+
+secondaryPicker.addEventListener("input", () => {
+
+  secondaryHex.value =
+    secondaryPicker.value.toUpperCase();
+
+  applyBrandColors(
+    primaryPicker.value,
+    secondaryPicker.value
+  );
+
+});
+
+
+primaryHex.addEventListener("input", () => {
+
+  const value = primaryHex.value.trim();
+
+  if (isValidHex(value)) {
+
+    primaryPicker.value = value;
+
+    applyBrandColors(
+      value,
+      secondaryPicker.value
+    );
+
+  }
+
+});
+
+
+secondaryHex.addEventListener("input", () => {
+
+  const value = secondaryHex.value.trim();
+
+  if (isValidHex(value)) {
+
+    secondaryPicker.value = value;
+
+    applyBrandColors(
+      primaryPicker.value,
+      value
+    );
+
+  }
+
+});
+
+
+/* RESET COLORS */
+
+document
+  .getElementById("resetColors")
+  .addEventListener("click", () => {
+
+    applyBrandColors(
+      "#2864B4",
+      "#EAF0FC"
+    );
+
+    companyNameInput.value = "";
+
+  });
+
+
+/* ENTER PORTFOLIO */
+
+document
+  .getElementById("enterPortfolio")
+  .addEventListener("click", () => {
+
+    const primary = primaryHex.value.trim();
+    const secondary = secondaryHex.value.trim();
+
+    if (!isValidHex(primary) || !isValidHex(secondary)) {
+
+      alert("올바른 HEX 컬러 코드를 입력해 주세요.");
+
+      return;
+
+    }
+
+    const company = companyNameInput.value.trim();
+
+    localStorage.setItem(
+      "portfolioCompany",
+      company
+    );
+
+    localStorage.setItem(
+      "portfolioPrimary",
+      primary
+    );
+
+    localStorage.setItem(
+      "portfolioSecondary",
+      secondary
+    );
+
+    applyBrandColors(primary, secondary);
+
+    setupScreen.classList.add("hidden");
+
+    updateCompanyLabel(company);
+
+  });
+
+
+/* LOAD SAVED SETTINGS */
+
+const savedCompany =
+  localStorage.getItem("portfolioCompany") || "";
+
+const savedPrimary =
+  localStorage.getItem("portfolioPrimary") || "#2864B4";
+
+const savedSecondary =
+  localStorage.getItem("portfolioSecondary") || "#EAF0FC";
+
+
+companyNameInput.value = savedCompany;
+
+applyBrandColors(
+  savedPrimary,
+  savedSecondary
+);
+
+
+/* SHOW SAVED COMPANY */
+
+function updateCompanyLabel(company) {
+
+  const label =
+    document.querySelector(".nav-company");
+
+  if (label) {
+    label.textContent = company;
+  }
+
+}
+
+
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+const menuButton =
+  document.getElementById("menuButton");
+
+const navLinks =
+  document.getElementById("navLinks");
+
+
+menuButton.addEventListener("click", () => {
+
+  navLinks.classList.toggle("active");
+
+  menuButton.textContent =
+    navLinks.classList.contains("active")
+      ? "×"
+      : "☰";
+
+});
+
+
+document
+  .querySelectorAll(".nav-links a")
+  .forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navLinks.classList.remove("active");
+
+      menuButton.textContent = "☰";
 
     });
 
+  });
 
-    document
-      .querySelectorAll(".nav-links a")
-      .forEach(link => {
 
-        link.addEventListener("click", () => {
 
-          navLinks.classList.remove("active");
+/* ==========================================
+   SCROLL ANIMATION
+========================================== */
 
-          menuBtn.textContent = "☰";
+const fadeElements =
+  document.querySelectorAll(".fade-up");
 
-        });
+
+const observer =
+  new IntersectionObserver(
+
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+
+          observer.unobserve(entry.target);
+
+        }
 
       });
 
+    },
+
+    {
+      threshold: .12
+    }
+
+  );
 
 
-    /* SCROLL ANIMATION */
+fadeElements.forEach(element => {
 
-    const fadeElements =
-      document.querySelectorAll(".fade-up");
+  observer.observe(element);
+
+});
 
 
-    const observer =
-      new IntersectionObserver(
 
-        entries => {
+/* ==========================================
+   CORE COMPETENCIES FILTER
+========================================== */
 
-          entries.forEach(entry => {
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
 
-            if (entry.isIntersecting) {
+const projectCards =
+  document.querySelectorAll(".project-card");
 
-              entry.target.classList.add(
-                "visible"
-              );
 
-            }
+filterButtons.forEach(button => {
 
-          });
+  button.addEventListener("click", () => {
 
-        },
+    const filter = button.dataset.filter;
 
-        {
-          threshold: .12
-        }
+    filterButtons.forEach(btn => {
+      btn.classList.remove("active");
+    });
 
+    button.classList.add("active");
+
+
+    projectCards.forEach(card => {
+
+      const categories =
+        card.dataset.category.split(" ");
+
+      const visible =
+        filter === "all" ||
+        categories.includes(filter);
+
+      card.classList.toggle(
+        "hidden",
+        !visible
       );
-
-
-    fadeElements.forEach(element => {
-
-      observer.observe(element);
 
     });
 
+  });
 
-
-    /* NAV SHADOW */
-
-    const nav =
-      document.querySelector("nav");
-
-
-    window.addEventListener(
-      "scroll",
-      () => {
-
-        if (window.scrollY > 50) {
-
-          nav.style.boxShadow =
-            "0 5px 25px rgba(0,0,0,.04)";
-
-        } else {
-
-          nav.style.boxShadow =
-            "none";
-
-        }
-
-      }
-    );
+});
 
 
 
-    /* HERO ANIMATION */
+/* ==========================================
+   PROJECT DATA
+========================================== */
 
-    window.addEventListener(
-      "load",
-      () => {
+const projectData = {
 
-        const heroElements =
-          document.querySelectorAll(
-            ".hero .fade-up"
-          );
+  project1: {
 
-        heroElements.forEach(
-          (element, index) => {
+    number: "01",
 
-            setTimeout(
-              () => {
+    organization: "Ewha International Law Society",
 
-                element.classList.add(
-                  "visible"
-                );
+    title: "지원자 30명의 면접 일정 체계화",
 
-              },
-              index * 180
-            );
+    role: "HR Director · 2025",
 
-          }
-        );
+    situation:
+      "신규 학회원 모집 과정에서 다수의 지원자와 면접 일정을 조율해야 했습니다. 지원자와 면접관의 일정을 각각 확인하고 조정하는 과정에서 반복적인 업무가 발생했습니다.",
 
-      }
-    );
+    task:
+      "30명의 지원자를 대상으로 면접 일정을 효율적으로 조율하고, 평가 기준을 일관되게 관리하는 역할을 맡았습니다.",
 
-  </script>
+    action:
+      "지원자 평가 시트를 정리하고 면접관과 지원자의 가능 시간을 취합했습니다. Excel과 Google Sheets를 활용해 일정을 체계화하고 AI 일정 조율 도구를 활용해 반복적인 일정 확인 과정을 효율화했습니다.",
+
+    result:
+      "면접 일정 조율에 소요되는 시간을 기존 1시간에서 20분으로 단축했습니다. 총 30명의 지원자 중 최종 8명을 선발하는 과정에 참여했습니다.",
+
+    tools: [
+      "Excel",
+      "Google Sheets",
+      "AI Scheduling"
+    ]
+
+  },
+
+
+  project2: {
+
+    number: "02",
+
+    organization: "Ewha International Law Society",
+
+    title: "각주 작성 가이드 및 온보딩 자료 제작",
+
+    role: "HR Director · 2025",
+
+    situation:
+      "학회 활동 과정에서 각주 작성 기준이 일관되지 않아 반복적인 오류가 발생했고, 신규 구성원이 업무 기준을 이해할 수 있도록 안내 자료가 필요했습니다.",
+
+    task:
+      "구성원들이 일관된 기준에 따라 업무를 수행할 수 있도록 작성 가이드와 온보딩 자료를 정리했습니다.",
+
+    action:
+      "반복되는 오류를 확인하고 각주 작성 기준을 문서화했습니다. 신규 구성원이 참고할 수 있도록 작성 가이드와 안내 자료를 제작해 공유했습니다.",
+
+    result:
+      "평균 벌점이 8점에서 3점으로 감소했습니다. 구성원들이 동일한 기준을 참고할 수 있는 자료를 마련했습니다.",
+
+    tools: [
+      "Microsoft Word",
+      "Google Docs",
+      "Notion"
+    ]
+
+  },
+
+
+  project3: {
+
+    number: "03",
+
+    organization: "Ewha Womans University · Humanities Student Council",
+
+    title: "학생 의견을 반영한 축제 프로그램 개선",
+
+    role: "Planning Director · 2021–2022",
+
+    situation:
+      "코로나19 상황에서 기존 축제 운영 방식에 제약이 있었고, 학생들의 참여와 만족도를 높일 수 있는 프로그램 구성이 필요했습니다.",
+
+    task:
+      "학생들의 수요를 파악하고 이를 바탕으로 축제 프로그램을 기획·운영하는 역할을 맡았습니다.",
+
+    action:
+      "약 80명의 학생을 대상으로 Google Forms 설문조사를 실시했습니다. 수집한 의견을 바탕으로 5개의 프로그램을 기획하고 Excel로 운영 인력을 관리했습니다.",
+
+    result:
+      "학생들의 의견을 반영한 프로그램 운영을 통해 축제 만족도를 4.1점에서 4.6점으로 개선했습니다.",
+
+    tools: [
+      "Google Forms",
+      "Google Sheets",
+      "Excel"
+    ]
+
+  },
+
+
+  project4: {
+
+    number: "04",
+
+    organization: "Ewha Womans University · Admissions Office",
+
+    title: "1,836명 지원자 데이터 관리",
+
+    role: "Admissions Assistant · 2023",
+
+    situation:
+      "여러 전형에 걸쳐 대규모 지원자의 서류와 관련 데이터를 정확하게 관리해야 하는 상황이었습니다.",
+
+    task:
+      "6개 전형에 지원한 1,836명의 지원자 서류를 정리하고 전형 운영을 지원했습니다.",
+
+    action:
+      "지원자별 제출 서류와 관련 자료를 확인하고 정리했습니다. 면접장 및 고사장 현장 운영을 지원하며 전형이 원활하게 진행될 수 있도록 업무를 수행했습니다.",
+
+    result:
+      "1,836명의 지원자와 6개 전형에 대한 자료 관리 및 현장 운영 지원을 수행했습니다.",
+
+    tools: [
+      "Microsoft Excel",
+      "Microsoft Office"
+    ]
+
+  },
+
+
+  project5: {
+
+    number: "05",
+
+    organization: "University of British Columbia",
+
+    title: "글로벌 학생 네트워킹 프로그램 기획",
+
+    role: "Networking Program Planning Team · 2024",
+
+    situation:
+      "다양한 국적의 교환학생들이 새로운 환경에 적응하고 서로 교류할 수 있는 기회가 필요했습니다.",
+
+    task:
+      "7명의 기획팀과 함께 50명 이상의 학생이 참여하는 네트워킹 프로그램을 준비했습니다.",
+
+    action:
+      "참여자들이 자연스럽게 교류할 수 있도록 프로그램 기획과 행사 준비 과정에 참여했습니다. 팀원들과 역할을 나누고 행사 진행을 조율했습니다.",
+
+    result:
+      "50명 이상의 학생이 참여하는 네트워킹 프로그램 운영에 기여했습니다.",
+
+    tools: [
+      "Canva",
+      "Google Workspace"
+    ]
+
+  },
+
+
+  project6: {
+
+    number: "06",
+
+    organization: "Ewha Womans University · Admissions Office",
+
+    title: "지원자 관점의 입학 정보 콘텐츠 제작",
+
+    role: "Admissions Supporter · 2021–2022",
+
+    situation:
+      "대학 입학을 준비하는 학생들에게 정확하고 이해하기 쉬운 입학 정보를 전달할 필요가 있었습니다.",
+
+    task:
+      "입학처 서포터즈로서 지원자에게 필요한 정보를 전달하고 온라인 멘토링과 콘텐츠 제작에 참여했습니다.",
+
+    action:
+      "지원자들이 궁금해할 만한 정보를 정리하고 온라인 멘토링을 진행했습니다. 관련 콘텐츠를 제작해 대학 입학 정보를 전달했습니다.",
+
+    result:
+      "제작에 참여한 유튜브 콘텐츠가 약 1,900회의 조회수를 기록했습니다.",
+
+    tools: [
+      "Google Forms",
+      "Google Docs",
+      "Canva"
+    ]
+
+  },
+
+
+  project7: {
+
+    number: "07",
+
+    organization: "University of Edinburgh",
+
+    title: "사회적 소수자의 이동권 영상 프로젝트",
+
+    role: "Project Team Leader · 2025",
+
+    situation:
+      "사회적 소수자의 이동권 문제를 주제로 국내외 접근성 정책과 실제 사례를 조사할 필요가 있었습니다.",
+
+    task:
+      "5인 팀의 리더로서 조사와 현장 검증, 영상 제작 과정을 조율했습니다.",
+
+    action:
+      "생성형 AI를 활용해 영국의 이동권 및 접근성 정책을 조사하고 국내 사례와 비교했습니다. AI가 제공한 정보를 현장 방문과 인터뷰를 통해 검증하고, 팀원들과 함께 영상 콘텐츠를 제작했습니다.",
+
+    result:
+      "한국어와 영어 자막을 포함한 2분 50초 분량의 영상을 완성했으며, 경기도미래세대재단 대표이사장상을 수상했습니다.",
+
+    tools: [
+      "ChatGPT",
+      "Gemini",
+      "Adobe Premiere Pro"
+    ]
+
+  }
+
+};
+
+
+
+/* ==========================================
+   PROJECT MODAL
+========================================== */
+
+const modal =
+  document.getElementById("projectModal");
+
+const modalBody =
+  document.getElementById("modalBody");
+
+
+function openProject(projectId) {
+
+  const data = projectData[projectId];
+
+  if (!data) return;
+
+
+  modalBody.innerHTML = `
+
+    <div class="modal-label">
+      PROJECT ${data.number} / CASE STUDY
+    </div>
+
+    <h2 class="modal-title">
+      ${data.title}
+    </h2>
+
+    <div class="modal-organization">
+      ${data.organization} · ${data.role}
+    </div>
+
+
+    <div class="star-block">
+      <h4>S · Situation</h4>
+      <p>${data.situation}</p>
+    </div>
+
+    <div class="star-block">
+      <h4>T · Task</h4>
+      <p>${data.task}</p>
+    </div>
+
+    <div class="star-block">
+      <h4>A · Action</h4>
+      <p>${data.action}</p>
+    </div>
+
+    <div class="star-block">
+      <h4>R · Result</h4>
+      <p>${data.result}</p>
+    </div>
+
+
+    <div class="modal-tools">
+
+      <h4>TOOLS USED</h4>
+
+      <div class="modal-tools-list">
+
+        ${data.tools.map(tool => `
+          <span>${tool}</span>
+        `).join("")}
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  modal.classList.add("open");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+
+document
+  .querySelectorAll(".project-open")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      openProject(button.dataset.project);
+
+    });
+
+  });
+
+
+function closeModal() {
+
+  modal.classList.remove("open");
+
+  document.body.style.overflow = "";
+
+}
+
+
+document
+  .querySelector(".modal-close")
+  .addEventListener("click", closeModal);
+
+
+document
+  .querySelector(".modal-overlay")
+  .addEventListener("click", closeModal);
+
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+    closeModal();
+  }
+
+});
+
+
+
+/* ==========================================
+   TOOLS FILTER
+========================================== */
+
+const toolButtons =
+  document.querySelectorAll(".tool-filter");
+
+const toolRows =
+  document.querySelectorAll(
+    ".tools-table tbody tr"
+  );
+
+
+toolButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const filter = button.dataset.tool;
+
+    toolButtons.forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+
+    toolRows.forEach(row => {
+
+      const category =
+        row.dataset.toolCategory;
+
+      const visible =
+        filter === "all" ||
+        category === filter;
+
+      row.classList.toggle(
+        "hidden",
+        !visible
+      );
+
+    });
+
+  });
+
+});
+
+
+
+/* ==========================================
+   NAVIGATION SHADOW
+========================================== */
+
+const navbar =
+  document.querySelector(".navbar");
+
+
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY > 40) {
+
+    navbar.style.boxShadow =
+      "0 5px 25px rgba(0,0,0,.04)";
+
+  } else {
+
+    navbar.style.boxShadow =
+      "none";
+
+  }
+
+});
+
+
+</script>
 
 </body>
 </html>
