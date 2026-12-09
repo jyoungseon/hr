@@ -406,7 +406,7 @@ section {
   position: absolute;
   width: 92%;
   height: 92%;
-  border: 1px dashed rgba(40,100,180,.3);
+  border: 1px dashed color-mix(in srgb, var(--primary) 30%, transparent);
   border-radius: 50%;
 }
 
@@ -414,7 +414,7 @@ section {
   content: "";
   position: absolute;
   inset: 10%;
-  border: 1px solid rgba(40,100,180,.3);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
   border-radius: 50%;
 }
 
@@ -428,7 +428,7 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 18px 50px rgba(40,100,180,.16);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--primary) 16%, transparent);
   z-index: 2;
 }
 
@@ -874,7 +874,7 @@ section {
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid rgba(40,100,180,.3);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
   border-radius: 50%;
   color: var(--primary);
   font-size: 32px;
@@ -1412,7 +1412,7 @@ section {
     </h1>
 
     <p class="setup-description kr">
-      기업의 브랜드 컬러를 입력하고
+      기업의 브랜드 컬러로
       정영선만의 HR 포트폴리오를 확인해 보세요.
     </p>
 
@@ -1446,7 +1446,7 @@ section {
     </div>
 
     <p class="setup-note kr">
-      * purple, yellow, navy, sky blue처럼 색상 이름뿐 아니라 
+      * purple, yellow, sky blue처럼 색상 이름뿐 아니라 
       HEX CODE를 입력해도 됩니다.
     </p>
 
@@ -1834,10 +1834,10 @@ section {
 
     <div class="project-filter">
       <button class="filter-btn active" data-filter="all">ALL PROJECTS</button>
-      <button class="filter-btn" data-filter="meticulousness">01 꼼꼼함</button>
-      <button class="filter-btn" data-filter="execution">02 실행력</button>
-      <button class="filter-btn" data-filter="communication">03 소통</button>
-      <button class="filter-btn" data-filter="branding">04 브랜딩</button>
+      <button class="filter-btn" data-filter="meticulousness">01 METICULOUSNESS</button>
+      <button class="filter-btn" data-filter="execution">02 EXECUTION</button>
+      <button class="filter-btn" data-filter="communication">03 COMMUNICATION</button>
+      <button class="filter-btn" data-filter="branding">04 BRANDING</button>
     </div>
 
     <div class="project-grid">
@@ -1860,11 +1860,11 @@ section {
         </div>
       </article>
 
-      <article class="project-card fade-up" data-category="communication" data-project="project2" role="button" tabindex="0" aria-label="면접 일정 조율 및 지원자 커뮤니케이션 상세 보기">
+      <article class="project-card fade-up" data-category="execution" data-project="project2" role="button" tabindex="0" aria-label="면접 일정 조율 및 지원자 커뮤니케이션 상세 보기">
         <div class="project-visual">
           <span class="project-index">02</span>
           <div class="project-icon">◷</div>
-          <span class="project-tag">시간 관리</span>
+          <span class="project-tag">실행력</span>
         </div>
         <div class="project-content">
           <div class="project-organization">Ewha International Law Society · HR Director</div>
@@ -1882,7 +1882,7 @@ section {
         <div class="project-visual">
           <span class="project-index">03</span>
           <div class="project-icon">✳</div>
-          <span class="project-tag">온보딩</span>
+          <span class="project-tag">브랜딩</span>
         </div>
         <div class="project-content">
           <div class="project-organization">Ewha International Law Society · HR Director</div>
@@ -1918,7 +1918,7 @@ section {
         <div class="project-visual">
           <span class="project-index">05</span>
           <div class="project-icon">▣</div>
-          <span class="project-tag">현장 운영</span>
+          <span class="project-tag">꼼꼼함</span>
         </div>
         <div class="project-content">
           <div class="project-organization">Ewha Womans University · Admissions Office</div>
@@ -1950,11 +1950,11 @@ section {
         </div>
       </article>
 
-      <article class="project-card fade-up" data-category="execution" data-project="project7" role="button" tabindex="0" aria-label="교환학생 네트워킹 행사 기획 상세 보기">
+      <article class="project-card fade-up" data-category="communication" data-project="project7" role="button" tabindex="0" aria-label="교환학생 네트워킹 행사 기획 상세 보기">
         <div class="project-visual">
           <span class="project-index">07</span>
           <div class="project-icon">◎</div>
-          <span class="project-tag">협업</span>
+          <span class="project-tag">소통</span>
         </div>
         <div class="project-content">
           <div class="project-organization">University of British Columbia</div>
@@ -1972,7 +1972,7 @@ section {
         <div class="project-visual">
           <span class="project-index">08</span>
           <div class="project-icon">◇</div>
-          <span class="project-tag">프로젝트 리딩</span>
+          <span class="project-tag">실행력</span>
         </div>
         <div class="project-content">
           <div class="project-organization">University of Edinburgh</div>
@@ -1990,7 +1990,7 @@ section {
         <div class="project-visual">
           <span class="project-index">09</span>
           <div class="project-icon">▤</div>
-          <span class="project-tag">콘텐츠 기획</span>
+          <span class="project-tag">소통</span>
         </div>
         <div class="project-content">
           <div class="project-organization">Ewha Womans University · Humanities Career Reporter</div>
@@ -2008,7 +2008,7 @@ section {
         <div class="project-visual">
           <span class="project-index">10</span>
           <div class="project-icon">✦</div>
-          <span class="project-tag">디자인 포트폴리오</span>
+          <span class="project-tag">브랜딩</span>
         </div>
         <div class="project-content">
           <div class="project-organization">PERSONAL PROJECT</div>
